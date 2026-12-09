@@ -1,0 +1,25 @@
+{{/* Renders data/painted.yaml in a log post, newest month first.
+     Use in a markdown post as: painted-list inside {{< >}} shortcode braces.
+     Hugo-ism: shortcodes are little templates you call from markdown. */}}
+{{ $items := hugo.Data.painted | default slice }}
+{{ if $items }}
+  {{ $total := 0 }}
+  {{ range $items }}{{ $total = add $total (int (.qty | default 1)) }}{{ end }}
+  <p class="painted-total"><span class="mako-label">Total</span> <span class="mako-num">{{ printf "%06d" $total }}</span></p>
+
+  {{ $month := "" }}
+  {{ $open := false }}
+  {{ range sort $items "date" "desc" }}
+    {{ $m := substr (string .date) 0 7 }}
+    {{ if ne $m $month }}
+      {{ if $open }}</ul>{{ end }}
+      <h2>{{ (time.AsTime (printf "%s-01" $m)).Format "January 2006" }}</h2>
+      <ul class="painted-list">
+      {{ $month = $m }}{{ $open = true }}
+    {{ end }}
+    <li>{{ .name }}{{ with .qty }}{{ if gt (int .) 1 }} <span class="mako-num">×{{ . }}</span>{{ end }}{{ end }}{{ with .note }} <span class="mako-muted">— {{ . }}</span>{{ end }}</li>
+  {{ end }}
+  {{ if $open }}</ul>{{ end }}
+{{ else }}
+  <p class="mako-muted">The list is empty for now.</p>
+{{ end }}

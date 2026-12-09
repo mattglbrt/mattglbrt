@@ -1,0 +1,30 @@
+{{/* The "Visits" window under Time. Counts one per browser session via
+     netlify/functions/hits.mjs. The window always shows; the number stays
+     blank if the counter can't be reached (e.g. plain `hugo server`, which
+     doesn't run Netlify functions). */}}
+<div class="mako-window mako-window--compact visits" data-visits>
+  <div class="mako-stat-row">
+    <span class="mako-label">Visits</span>
+    <span class="mako-num" data-visits-count style="visibility: hidden">000000</span>
+  </div>
+</div>
+<script>
+  (() => {
+    const win = document.querySelector("[data-visits]");
+    const out = document.querySelector("[data-visits-count]");
+    if (!win || !out) return;
+    let counted = false;
+    try { counted = sessionStorage.getItem("mg-visit-counted") === "1"; } catch {}
+    fetch("/api/hits", { method: counted ? "GET" : "POST" })
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then(({ count }) => {
+        out.textContent = String(count).padStart(6, "0");
+        out.style.visibility = "visible";
+        win.setAttribute("aria-label", `${count} visits`);
+        if (!counted) {
+          try { sessionStorage.setItem("mg-visit-counted", "1"); } catch {}
+        }
+      })
+      .catch(() => {});
+  })();
+</script>

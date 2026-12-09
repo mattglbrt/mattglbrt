@@ -1,0 +1,462 @@
+/* mattglbrt.com — layout on top of materia-ui-css (mako.css).
+   mako.css gives the windows, lists, cursor, orbs and fonts; this file only
+   arranges them and handles long-form text. */
+
+:root {
+  --mako-font-size: 28px;
+  --gap: 20px;
+  --side: 230px;
+}
+
+html {
+  background: var(--mako-ground);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+}
+
+a {
+  color: var(--mako-ink-label);
+}
+
+a:hover {
+  color: var(--mako-ink-label-hi);
+}
+
+a:focus-visible,
+.mako-list-item:focus-visible {
+  outline: 2px solid var(--mako-ink-yellow);
+  outline-offset: 2px;
+}
+
+.skip {
+  position: absolute;
+  left: -9999px;
+}
+
+.skip:focus {
+  left: 16px;
+  top: 16px;
+  z-index: 10;
+  background: var(--mako-ground);
+  padding: 4px 8px;
+}
+
+/* ---------- layout: stage on the left, command menu on the right ---------- */
+
+.shell {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 24px 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--side);
+  grid-template-areas: "main side";
+  gap: var(--gap);
+  align-items: start;
+}
+
+.stage {
+  grid-area: main;
+  display: grid;
+  gap: var(--gap);
+  min-width: 0;
+}
+
+.side {
+  grid-area: side;
+  display: grid;
+  gap: 14px;
+  position: sticky;
+  top: 40px;
+}
+
+/* Lists inside windows need room on the left for the hand cursor. */
+.mako-window .mako-list {
+  padding-left: 30px;
+}
+
+.mako-window > h2.mako-label,
+.mako-window > h1.mako-label {
+  margin-bottom: 8px;
+}
+
+a.mako-list-item {
+  text-decoration: none;
+}
+
+.menu .mako-list-item {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+/* One glove at a time: while another menu item is hovered or focused,
+   hide the glove on the current page's item. */
+.menu .mako-list:has(.mako-list-item:hover, .mako-list-item:focus-visible)
+  .mako-list-item[data-selected]:not(:hover):not(:focus-visible)::before {
+  opacity: 0;
+}
+
+.clock .mako-num,
+.painted .mako-num,
+.visits .mako-num {
+  color: var(--mako-ink);
+}
+
+.painted .mako-stat-row {
+  align-items: center;
+}
+
+.painted-label {
+  line-height: 1.1;
+}
+
+a.painted {
+  display: block;
+  text-decoration: none;
+  color: var(--mako-ink);
+}
+
+a.painted:hover .painted-since,
+a.painted:focus-visible .painted-since {
+  color: var(--mako-ink-label-hi);
+}
+
+.painted-since {
+  display: block;
+  color: var(--mako-ink-muted);
+  font-size: 18px;
+  line-height: 1;
+  text-align: right;
+  margin-top: 2px;
+}
+
+/* ---------- status window (the bio) ---------- */
+
+.status {
+  padding: 18px 22px 20px;
+}
+
+.status-head {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.mako-portrait {
+  flex-shrink: 0;
+}
+
+.status-id {
+  flex: 1 1 0;
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.name {
+  font-weight: 400;
+  font-size: 1.5em;
+  line-height: 0.9;
+}
+
+.tagline {
+  font-size: 16px;
+}
+
+.equip {
+  list-style: none;
+  margin: 0;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-self: start;
+}
+
+.equip-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.mako-portrait .mako-avatar-fallback {
+  font-size: 44px;
+}
+
+.bio {
+  line-height: 1.12;
+}
+
+.bio p + p {
+  margin-top: 0.6em;
+}
+
+/* ---------- projects ---------- */
+
+.project,
+.post {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  gap: 12px;
+}
+
+.project-text,
+.post-text {
+  display: grid;
+  gap: 4px;
+  line-height: 1;
+  min-width: 0;
+}
+
+.project-blurb,
+.post-summary {
+  color: var(--mako-ink-muted);
+  font-size: 0.72em;
+}
+
+a.project:hover .project-blurb,
+a.project:focus-visible .project-blurb {
+  color: var(--mako-ink);
+}
+
+.soon {
+  margin-left: auto;
+  font-size: 13px;
+}
+
+/* ---------- log ---------- */
+
+.post-date {
+  margin-left: auto;
+  flex-shrink: 0;
+  color: var(--mako-ink-muted);
+}
+
+.lede {
+  margin-bottom: 10px;
+  font-size: 0.8em;
+}
+
+.more {
+  margin-top: 8px;
+  font-size: 0.75em;
+  text-align: right;
+}
+
+.page-badge {
+  justify-self: start;
+  text-decoration: none;
+  color: var(--mako-ink);
+}
+
+.post-window {
+  padding: 18px 24px 24px;
+}
+
+.post-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.post-h {
+  font-weight: 400;
+  font-size: 1.25em;
+  line-height: 1;
+}
+
+.prose {
+  line-height: 1.15;
+  max-width: 34em;
+}
+
+.prose > * + * {
+  margin-top: 0.65em;
+}
+
+.prose h2,
+.prose h3 {
+  color: var(--mako-ink-label);
+  font-weight: 400;
+  font-size: 1.1em;
+  margin-top: 1em;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.2em;
+}
+
+.prose blockquote {
+  margin-left: 0;
+  padding-left: 14px;
+  border-left: 3px solid var(--mako-border-mid);
+  color: var(--mako-ink-yellow);
+}
+
+.prose code {
+  font-family: var(--mako-font-num);
+  font-size: 0.45em;
+  vertical-align: 0.15em;
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  border: 2px solid var(--mako-border-light);
+}
+
+.painted-total {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.prose .painted-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.painted-list li + li {
+  margin-top: 0.2em;
+}
+
+.progress-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  margin-bottom: 0.4em;
+}
+
+.streak-unit {
+  font-size: 0.7em;
+}
+
+.checkin + .checkin {
+  margin-top: 1.1em;
+  padding-top: 0.9em;
+  border-top: 2px solid var(--mako-border-inner);
+}
+
+.prose .checkin-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  margin-top: 0;
+  font-size: 1em;
+}
+
+.checkin-head .mako-num {
+  color: var(--mako-ink);
+}
+
+.checkin-on {
+  color: var(--mako-ink-label);
+}
+
+.checkin > * + * {
+  margin-top: 0.5em;
+}
+
+/* ---------- footer ---------- */
+
+.foot {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 16px 24px 40px;
+  font-size: 18px;
+  line-height: 1.15;
+  display: grid;
+  gap: 6px;
+}
+
+/* ---------- narrow screens: menu on top, one column ---------- */
+
+@media (max-width: 720px) {
+  :root {
+    --mako-font-size: 22px;
+    --gap: 14px;
+  }
+
+  .shell {
+    padding: 16px 16px 8px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "side" "main";
+  }
+
+  .side {
+    position: static;
+  }
+
+  .menu .mako-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0 34px;
+  }
+
+  .clock,
+  .painted,
+  .visits {
+    display: none;
+  }
+
+  .status,
+  .post-window {
+    padding: 14px 16px 16px;
+  }
+
+  .mako-portrait {
+    width: 72px;
+    height: 80px;
+  }
+
+  /* Portrait + name on one row, the materia line full-width beneath. */
+  .status-head {
+    flex-wrap: wrap;
+    gap: 12px 16px;
+  }
+
+  .status-id {
+    display: contents;
+  }
+
+  .name {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .equip {
+    flex-basis: 100%;
+  }
+
+  .post {
+    flex-wrap: wrap;
+  }
+
+  .post-date {
+    margin-left: 0;
+    order: -1;
+  }
+
+  .foot {
+    padding: 12px 16px 32px;
+    font-size: 16px;
+  }
+}

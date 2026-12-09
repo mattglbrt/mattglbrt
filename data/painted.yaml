@@ -1,0 +1,103 @@
+# Finished miniatures since the Hobbinomicon started (Sep 2025).
+# One entry per model or batch; repeats of the same model share a qty. The "Painted Minis" window and the
+# "Finished miniatures" log post both read this file.
+#
+#   - date: "2025-09"     year-month
+#     name: "Orc Warboss" what it is
+#     qty: 6              how many models (leave off for 1)
+#     note: ""            optional
+#
+# Imported from Matt's Painting Log sheet, 2026-12-09.
+
+- date: "2025-09"
+  name: "Permadeath Mini"
+- date: "2025-10"
+  name: "Miscast Buer"
+- date: "2025-11"
+  name: "Communicant"
+- date: "2025-11"
+  name: "Trench Pilgrims Communicant"
+- date: "2025-11"
+  name: "Trench Pilgrim"
+- date: "2025-11"
+  name: "Prophet"
+- date: "2025-11"
+  name: "Anchorite Shrine"
+- date: "2025-11"
+  name: "Castigator"
+- date: "2025-11"
+  name: "Stigmatic Nun"
+- date: "2025-11"
+  name: "Wretched"
+  qty: 2
+- date: "2025-12"
+  name: "Outhouse"
+- date: "2025-12"
+  name: "Butcher Minicrate"
+- date: "2026-01"
+  name: "Crucible Guard Toro Warjack"
+- date: "2026-03"
+  name: "Daemon Prince"
+- date: "2026-04"
+  name: "Coffee Cup"
+- date: "2026-05"
+  name: "Infinity Commission"
+  qty: 10
+- date: "2026-06"
+  name: "Skelly Joe"
+- date: "2026-07"
+  name: "Tanner Simpson Worm"
+- date: "2026-08"
+  name: "Stonehaven Dwarf Witch"
+- date: "2026-08"
+  name: "Frog"
+- date: "2026-09"
+  name: "Hazaroth Minicrate"
+- date: "2026-09"
+  name: "Hazaroth"
+- date: "2026-09"
+  name: "Hellyth Scyir of Nightfall"
+- date: "2026-09"
+  name: "Tyrus"
+- date: "2026-09"
+  name: "Dreadguard Scyir"
+  qty: 2
+- date: "2026-09"
+  name: "Dyssiss"
+- date: "2026-09"
+  name: "Void Engine"
+  qty: 2
+- date: "2026-09"
+  name: "Ghost"
+  qty: 6
+- date: "2026-09"
+  name: "Void Shaper"
+  qty: 2
+- date: "2026-09"
+  name: "Hellslinger Phantom"
+- date: "2026-09"
+  name: "Dreadguard Archers"
+  qty: 6
+- date: "2026-09"
+  name: "Dreadguard Cavalry"
+  qty: 6
+- date: "2026-09"
+  name: "Dreadguard Slayers"
+  qty: 6
+- date: "2026-09"
+  name: "Seeker Adepts"
+  qty: 6
+- date: "2026-09"
+  name: "Soulless Blademasters"
+  qty: 10
+- date: "2026-09"
+  name: "Soulless Guardians"
+  qty: 10
+- date: "2026-09"
+  name: "Soulless Hunters"
+  qty: 10
+- date: "2026-09"
+  name: "Seeker Warden"
+  qty: 2
+- date: "2026-10"
+  name: "Goobin's Gits Orc"

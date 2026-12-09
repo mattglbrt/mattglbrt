@@ -1,0 +1,52 @@
+{{/* The command menu. Hugo-ism: IsMenuCurrent = this exact page;
+     HasMenuCurrent = a page inside that menu entry's section (a log post
+     lights up "Log"). */}}
+{{ $page := . }}
+<nav class="mako-window menu" aria-label="Main">
+  <ul class="mako-list">
+    {{ range site.Menus.main }}
+      {{ $active := or ($page.IsMenuCurrent "main" .) ($page.HasMenuCurrent "main" .) }}
+      <li>
+        <a class="mako-list-item" href="{{ .URL }}"{{ if $active }} data-selected aria-current="page"{{ end }}>{{ .Name }}</a>
+      </li>
+    {{ end }}
+  </ul>
+</nav>
+{{/* On the home page "Projects" is a section, not a page, so the server can't
+     mark it. This moves the glove between Bio and Projects as you scroll or
+     click. */}}
+{{ if .IsHome }}
+<script>
+  // Runs after the page loads: the menu sits before <main> in the HTML, so
+  // the Projects window doesn't exist yet when this script is first read.
+  document.addEventListener("DOMContentLoaded", () => {
+    const section = document.getElementById("projects");
+    const items = document.querySelectorAll(".menu .mako-list-item");
+    const bio = [...items].find((a) => a.getAttribute("href") === "{{ "/" | relURL }}");
+    const projects = [...items].find((a) => a.getAttribute("href").endsWith("#projects"));
+    if (!section || !bio || !projects) return;
+    const select = (on, off) => {
+      on.setAttribute("data-selected", "");
+      on.setAttribute("aria-current", "location");
+      off.removeAttribute("data-selected");
+      off.removeAttribute("aria-current");
+    };
+    const update = () => {
+      // Projects once its window has scrolled up near the top, or once the
+      // page can't scroll any further. Never before the visitor has scrolled.
+      const scrolled = window.scrollY > 0;
+      const reached = section.getBoundingClientRect().top <= 140;
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      if (scrolled && (reached || atBottom)) select(projects, bio);
+      else select(bio, projects);
+    };
+    // A mouse click would leave focus on the link, which pins a glove there.
+    // Keyboard focus is unaffected.
+    projects.addEventListener("mousedown", (e) => e.preventDefault());
+    projects.addEventListener("click", () => select(projects, bio));
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("hashchange", update);
+    update();
+  });
+</script>
+{{ end }}

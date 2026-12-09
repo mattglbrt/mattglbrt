@@ -1,0 +1,11 @@
+{{ define "main" }}
+{{ with .Parent }}<a class="mako-window mako-window-badge page-badge" href="{{ .RelPermalink }}">◂ {{ .Title }}</a>{{ end }}
+<article class="mako-window post-window" aria-labelledby="post-h">
+  <header class="post-head">
+    <h1 id="post-h" class="post-h">{{ .Title }}</h1>
+    {{ if not .Date.IsZero }}<time class="mako-num" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>{{ end }}
+  </header>
+  <hr class="mako-divider">
+  <div class="prose">{{ .Content }}</div>
+</article>
+{{ end }}

@@ -1,0 +1,61 @@
+baseURL = "https://mattglbrt.com/"
+locale = "en-US"
+disableKinds = ["taxonomy", "term"]
+title = "Matt Gilbert"
+enableRobotsTXT = true
+
+# Hugo-ism: the blog lives in content/log/. Each folder under content/ is a
+# "section", and its pages get URLs like /log/my-post/.
+[permalinks]
+  [permalinks.page]
+    log = "/log/:contentbasename/"
+
+[params]
+  description = "Matt Gilbert paints miniatures, writes, and runs games. Every project, one place."
+  # Window color theme from materia-ui-css: "" (classic blue), mako, crimson,
+  # amethyst, midnight, gold. Set on <html data-mako-theme="...">.
+  theme = ""
+
+  # The "Painted" window between Time and Visits. The count is added up from
+  # data/painted.yaml (the "Finished miniatures" log post shows the same list).
+  [params.painted]
+    since = "Sep 2025"
+
+# The right-hand command menu. Hugo-ism: menus are declared in config and
+# rendered with `site.Menus.main`; `weight` sets order.
+[menus]
+  [[menus.main]]
+    name = "Bio"
+    pageRef = "/"
+    weight = 10
+  [[menus.main]]
+    name = "Projects"
+    url = "/#projects"
+    weight = 20
+  [[menus.main]]
+    name = "Log"
+    pageRef = "/log"
+    weight = 30
+
+# Hugo-ism: "mounts" map outside folders into Hugo's virtual file system.
+# Here the npm package's dist/ (CSS + fonts) appears as static/materia/, so it
+# is served at /materia/mako.min.css with its fonts beside it. Declaring any
+# mount replaces the defaults for that folder, so static/ and assets/ are
+# re-declared too.
+[module]
+  [[module.mounts]]
+    source = "static"
+    target = "static"
+  [[module.mounts]]
+    source = "assets"
+    target = "assets"
+  [[module.mounts]]
+    source = "node_modules/@bruceblay/materia-ui-css/dist"
+    target = "static/materia"
+
+[markup.goldmark.renderer]
+  unsafe = false
+
+[outputs]
+  home = ["html", "rss"]
+  section = ["html", "rss"]

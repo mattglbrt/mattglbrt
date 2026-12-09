@@ -1,0 +1,12 @@
+{{ define "main" }}
+<div class="mako-window mako-window-badge page-badge">{{ .Title }}</div>
+<section class="mako-window" aria-labelledby="list-h">
+  <h1 id="list-h" class="mako-label">{{ .Title }}</h1>
+  {{ with .Description }}<p class="mako-muted lede">{{ . }}</p>{{ end }}
+  {{ with .Pages }}
+    {{ partial "post-list.html" . }}
+  {{ else }}
+    <p class="mako-muted">Nothing here yet.</p>
+  {{ end }}
+</section>
+{{ end }}

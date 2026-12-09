@@ -1,0 +1,52 @@
+{{ define "main" }}
+
+{{/* The status window: the back-of-the-book bio. Content is content/_index.md. */}}
+<section class="mako-window status" aria-labelledby="name">
+  <div class="status-head">
+    <div class="mako-portrait">
+      {{ with .Params.portrait }}
+        <img src="{{ . | relURL }}" alt="Portrait of {{ site.Title }}">
+      {{ else }}
+        <span class="mako-avatar-fallback" aria-hidden="true">MG</span>
+      {{ end }}
+    </div>
+    <div class="status-id">
+      <h1 id="name" class="name">{{ site.Title }}</h1>
+      {{ with .Params.tagline }}<p class="mako-label tagline">{{ . }}</p>{{ end }}
+      {{ with .Params.materia }}
+        <ul class="mako-materia-bar equip" aria-label="Disciplines">
+          {{ range . }}
+            <li class="equip-item">
+              <span class="mako-materia-slot"><span class="mako-materia-orb mako-materia-orb--{{ .orb }}"></span></span>
+              <span class="mako-label">{{ .label }}</span>
+            </li>
+          {{ end }}
+        </ul>
+      {{ end }}
+    </div>
+  </div>
+  <hr class="mako-divider">
+  <div class="bio">{{ .Content }}</div>
+</section>
+
+{{/* The doors out. Hugo-ism: data/projects.yaml is available as hugo.Data.projects. */}}
+<section id="projects" class="mako-window projects" aria-labelledby="projects-h">
+  <h2 id="projects-h" class="mako-label">Projects</h2>
+  {{ partial "link-list.html" hugo.Data.projects.sites }}
+</section>
+
+<section id="elsewhere" class="mako-window projects" aria-labelledby="elsewhere-h">
+  <h2 id="elsewhere-h" class="mako-label">Elsewhere</h2>
+  {{ partial "link-list.html" hugo.Data.projects.elsewhere }}
+</section>
+
+{{/* Latest log posts — the window only appears once a post is published. */}}
+{{ with first 3 (where site.RegularPages "Section" "log") }}
+<section class="mako-window recent" aria-labelledby="recent-h">
+  <h2 id="recent-h" class="mako-label">From the log</h2>
+  {{ partial "post-list.html" . }}
+  <p class="more"><a href="{{ "log/" | relURL }}">All posts</a></p>
+</section>
+{{ end }}
+
+{{ end }}

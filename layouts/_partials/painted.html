@@ -1,0 +1,17 @@
+{{/* "Painted" window between Time and Visits: miniatures painted since the
+     Hobbinomicon started. The count is the sum of qty in data/painted.yaml
+     (the same list the "Finished miniatures" post shows). Hidden while the
+     list is empty. Links to the post once it's published. */}}
+{{ $items := hugo.Data.painted | default slice }}
+{{ if $items }}
+  {{ $total := 0 }}
+  {{ range $items }}{{ $total = add $total (int (.qty | default 1)) }}{{ end }}
+  {{ $since := site.Params.painted.since | default "Sep 2025" }}
+  {{ $label := printf "%d miniatures painted since %s" $total $since }}
+  {{ $body := printf `<span class="mako-stat-row"><span class="mako-label painted-label">Painted<br>Minis</span><span class="mako-num">%06d</span></span><span class="painted-since">since %s</span>` $total $since | safeHTML }}
+  {{ with site.GetPage "/log/finished-miniatures" }}
+    <a class="mako-window mako-window--compact painted" href="{{ .RelPermalink }}" aria-label="{{ $label }}">{{ $body }}</a>
+  {{ else }}
+    <div class="mako-window mako-window--compact painted" aria-label="{{ $label }}">{{ $body }}</div>
+  {{ end }}
+{{ end }}

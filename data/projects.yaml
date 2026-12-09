@@ -1,0 +1,70 @@
+# The doors out. Two groups, each its own window on the home page.
+# Order here = order on the page.
+#
+# Fields:
+#   name  — shown in the menu
+#   url   — plain URL, no tracking params. The template adds
+#           utm_source=mattglbrt&utm_medium=referral&utm_campaign=bio&utm_content=<id>
+#           Leave "" to show the entry greyed out with "Soon".
+#   soon  — true shows the "Soon" badge on a live link (e.g. a channel that
+#           exists but hasn't launched)
+#   id    — short tag used as utm_content, so analytics shows which link was clicked
+#   blurb — short description; a line break in the YAML shows as a line break
+#   orb   — materia color: magic (green), support (blue), command (yellow),
+#           independent (purple), summon (red)
+#
+# TODO(Matt): blurbs are drafts — rewrite as you like.
+
+sites:
+  - name: The Hobbinomicon
+    id: hobbinomicon
+    url: https://hobbinomicon.com/
+    blurb: |-
+      Find your next indie wargame. Learn how to play and paint it.
+      A directory of small and indie tabletop wargames, and the guides to get them on your table. Skirmish, army-scale, solo, and the weird stuff in between.
+    orb: summon
+
+  - name: Alone in the Dungeon
+    id: aloneinthedungeon
+    url: https://aloneinthedungeon.com/
+    blurb: "all things TTRPG but with a primary focus on solo play and Dungeon mastering tips that can be used for groups. I also cover solo playing wargames."
+    orb: independent
+
+  - name: Yellow Imp
+    id: yellowimp
+    url: https://yellowimp.com/
+    blurb: "of course I had to start my own miniatures company. Right now I am focused on selling license 3d prints but working on sculpting my own and forming partnership with additional sculptors."
+    orb: command
+
+elsewhere:
+  - name: "YouTube: The Hobbinomicon"
+    id: youtube-hobbinomicon
+    url: https://www.youtube.com/@Hobbinomicon
+    blurb: "me rambling in front of the camera while painting miniatures and making terrain"
+    orb: summon
+
+  - name: "YouTube: Alone in the Dungeon"
+    id: youtube-aloneinthedungeon
+    url: https://www.youtube.com/@aloneinthedungeon
+    blurb: Solo adventures on video. Subscribe ahead of launch.
+    orb: independent
+    soon: true
+
+  - name: "YouTube: Alone in the Dungeon: KDM"
+    id: youtube-aitd-kdm
+    url: https://www.youtube.com/@AITD-KDM
+    blurb: Kingdom Death, exclusively. Subscribe ahead of launch.
+    orb: independent
+    soon: true
+
+  - name: Instagram
+    id: instagram
+    url: https://www.instagram.com/hobbinomicon/
+    blurb: "@hobbinomicon — work in progress shots."
+    orb: summon
+
+  - name: Discord
+    id: discord
+    url: https://discord.gg/5YnP7KrQH3
+    blurb: Come hang out.
+    orb: magic

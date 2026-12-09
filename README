@@ -1,103 +1,124 @@
 mattglbrt.com
 =============
 
-Matt Gilbert's personal site — the artist hub behind The Hobbinomicon and the
-rest of the brands. A text-first command-center: it links out to the channels,
-shops, and project sites, hosts a free-form Log, surfaces the latest videos, and
-takes commission inquiries.
-
-Built on the Entropic textmode theme (retro fixed-width / ASCII aesthetic).
-Static Astro build, deployed on Netlify.
+Matt Gilbert's bio site: a short back-of-the-book bio, the doors out to every
+project, and an occasional log post. Built with Hugo, skinned with
+@bruceblay/materia-ui-css (framework-free CSS, no React). Deployed on Netlify.
 
 
 Quick start
 -----------
 
-    pnpm install --frozen-lockfile
-    pnpm dev        # local dev server
-    pnpm build      # static build -> dist/  (runs checks first)
-    pnpm check      # astro check + biome
-    pnpm format     # biome format --write
-
-Requires Node >= 22 and pnpm.
+    brew install hugo      # Hugo extended, 0.172+
+    pnpm install           # pulls materia-ui-css into node_modules
+    pnpm dev               # hugo server -D  -> http://localhost:1313
+    pnpm build             # hugo --gc --minify -> public/
 
 
-Layout
-------
+Where things live
+-----------------
 
-    src/config/             site, volumes, appearance, effects, and videos config
-    src/content/philes/     Log posts (.phile files), grouped into volumes
-    src/images/             post images (optimized at build by astro:assets)
-    src/components/         Astro components
-    src/pages/              routes: home, /videos, /commissions, volumes
-    src/modules/            phile + volume loading, textmode engine, videos feed
-    netlify/functions/      scheduled daily rebuild (keeps the video feed fresh)
-
-Main knobs:
-
-    src/config/site.ts         home page text + the link hub
-    src/config/volumes.ts      volume titles + sorting (the Log is volume 1)
-    src/config/videos.ts       YouTube channels for the /videos feed
-    src/config/appearance.ts   colors, fonts, text cell sizing
+    content/_index.md        the bio (front matter: portrait, materia line)
+    content/log/*.md         log posts; file name = URL (/log/<file-name>/)
+    data/projects.yaml       the links: Projects + Elsewhere windows (UTM tags
+                             are added automatically; `soon: true` adds a badge)
+    data/painted.yaml        the painting log (see below)
+    data/progress.yaml       daily painting check-ins (see below)
+    hugo.toml                site title, menu, theme color, npm mount
+    layouts/                 templates (baseof, home, section, page, 404,
+                             _partials/, _shortcodes/)
+    assets/css/site.css      layout on top of mako.css
+    static/images/           portrait.jpg and any post images
+    netlify/functions/       hits.mjs, the Visits counter (Netlify Blobs)
 
 
-Writing a Log post
--------------------
+Writing a post
+--------------
 
-Add a `.phile` file under `src/content/philes/volume-1/log/`. A phile is YAML
-frontmatter fenced by `---`, then plain fixed-width body text:
+    hugo new content log/my-post.md
 
-    ---
-    title: "Post title"
-    date: 2026-06-02
-    author: "Matt Gilbert"
-    ---
-
-    Body text. Layout is preserved (ASCII frames, tables, diagrams render as
-    written) and prose wraps at 80 columns.
-
-Required frontmatter: `title`, `date`, `author`. Optional: `lang`, `order`,
-`slug`, `redacted`.
-
-In the body:
-
-    Images   put one on its own line: ![alt text](/images/folder/file.jpg)
-             The file lives under src/images/folder/file.jpg and is optimized
-             (responsive webp + click-to-zoom) automatically. The alt becomes
-             the caption.
-    Links    bare http(s):// and www. URLs become clickable automatically.
-    Color    inline ink: #[role|text]  (e.g. #[G|green]). Roles and dense ANSI
-             overlays are documented in the textmode modules.
+Set `draft: false` (or delete the line) when it is ready. Drafts show only in
+`pnpm dev`.
 
 
-Videos
-------
+Updating the painting log
+-------------------------
 
-`/videos` pulls each channel's YouTube RSS feed at build time, merges and sorts
-them, and renders the latest. Add channel IDs in `src/config/videos.ts`. A
-Netlify scheduled function triggers a daily rebuild so new uploads appear
-without manual posts (set the `BUILD_HOOK_URL` env var — see `netlify.toml`).
+The "Painted Minis" window and the "Finished miniatures" post
+(/log/finished-miniatures/) both read data/painted.yaml. Add to that file and
+both update; nothing else to edit.
+
+Add one entry per finished model. Order doesn't matter; the post sorts by month.
+
+    - date: "2026-12"
+      name: "Goblin Shaman"
+
+A batch or several of the same model: add qty.
+
+    - date: "2026-12"
+      name: "Night Goblins"
+      qty: 10
+
+Optional note, shown after the name:
+
+    - date: "2026-12"
+      name: "Night Goblins"
+      qty: 10
+      note: "commission"
+
+Rules:
+  - date is "YYYY-MM" in quotes (a full "YYYY-MM-DD" also works).
+  - Leave qty off for a single model. Two of the same model in a month:
+    one entry with qty: 2, not two entries.
+  - Keep the quotes around names (apostrophes like Goobin's are fine inside).
+  - Indent with two spaces, no tabs.
+
+Check it with `pnpm dev`, then commit and push. The total is the sum of every
+qty (1 when left off). "since Sep 2025" comes from hugo.toml ->
+[params.painted] since.
+
+data/painted.yaml is the log of record. It was imported once from Matt's
+"Painting Log - Sheet1.csv" (2026-12-09); the sheet is retired, so update
+this file, not the sheet.
 
 
-Commissions
------------
+Daily painting check-ins
+------------------------
 
-`/commissions` is a showcase plus a Netlify Forms inquiry form. Toggle
-availability with the `COMMISSION_STATUS` constant at the top of
-`src/pages/commissions/index.astro`. Configure where submissions go in the
-Netlify UI (Forms -> notifications).
+data/progress.yaml feeds the "Painting progress" post
+(/log/painting-progress/): one entry per check-in, shown newest first, with a
+streak (days in a row with a check-in) and a count of days logged.
+
+    - date: "2026-12-10"
+      on: "Night Goblins"
+      text: |
+        Basecoated the skin, first wash on the cloth.
+      image: /images/progress/2026-12-10.jpg
+
+Only date and text are needed. `on` is what's on the desk; `image` is an
+optional photo saved in static/images/progress/. text takes markdown and can
+run several lines (keep them indented under `text: |`).
+
+The streak counts back from the newest check-in, one day at a time. Two
+check-ins on the same day count as one day. Miss a day and it shows 0 (the
+page checks against today's date, so it resets even before the next deploy).
+A finished mini also goes in data/painted.yaml; that's what the Painted Minis
+count reads.
+
+The post is a draft until the first check-in: after adding it, set
+`draft: false` in content/log/painting-progress.md.
 
 
-Deploy
-------
+Changing the window color
+-------------------------
 
-Netlify, static. `netlify.toml` sets the build command and publish dir. Pushing
-to `main` triggers a deploy. Netlify Forms and the scheduled rebuild function
-are picked up from the build.
+hugo.toml -> [params] theme = "" | "mako" | "crimson" | "amethyst" |
+"midnight" | "gold".
 
 
 Credits
 -------
 
-Theme: Entropic, a retro textmode blog theme (MIT). See LICENSE.
-All artwork and creative content by Matt Gilbert — no AI-generated art.
+materia-ui-css (MIT, Bruce Blay). Reactor7 font by Caveras, CC BY-NC-SA 3.0:
+non-commercial use with attribution, so the site must stay non-commercial
+or swap that font.
