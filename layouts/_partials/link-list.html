@@ -16,7 +16,7 @@
           <span class="mako-materia-orb mako-materia-orb--{{ .orb | default "magic" }}" aria-hidden="true"></span>
           <span class="project-text">
             <span class="project-name">{{ .name }}</span>
-            {{ with .blurb }}<span class="project-blurb">{{ . }}</span>{{ end }}
+            {{ with .blurb }}<span class="project-blurb">{{ replace (htmlEscape (strings.TrimSpace .)) "\n" "<br>" | safeHTML }}</span>{{ end }}
           </span>
           {{ if or (not .url) .soon }}<span class="mako-label soon">Soon</span>{{ end }}
       {{ if .url }}</a>{{ else }}</span>{{ end }}
