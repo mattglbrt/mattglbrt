@@ -1,0 +1,12 @@
+{{/* "Painted" window between Time and Visits: miniatures painted since the
+     Hobbinomicon started. Set the number in hugo.toml → [params.painted].
+     Hidden until a count is set. */}}
+{{ with site.Params.painted }}{{ if isset . "count" }}
+<div class="mako-window mako-window--compact painted" aria-label="{{ .count }} miniatures painted since {{ .since }}">
+  <div class="mako-stat-row">
+    <span class="mako-label">Painted</span>
+    <span class="mako-num">{{ printf "%06d" (int .count) }}</span>
+  </div>
+  {{ with .since }}<div class="painted-since">since {{ . }}</div>{{ end }}
+</div>
+{{ end }}{{ end }}

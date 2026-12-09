@@ -112,8 +112,17 @@ a.mako-list-item {
 }
 
 .clock .mako-num,
+.painted .mako-num,
 .visits .mako-num {
   color: var(--mako-ink);
+}
+
+.painted-since {
+  color: var(--mako-ink-muted);
+  font-size: 18px;
+  line-height: 1;
+  text-align: right;
+  margin-top: 2px;
 }
 
 /* ---------- status window (the bio) ---------- */
@@ -330,6 +339,7 @@ a.project:focus-visible .project-blurb {
   }
 
   .clock,
+  .painted,
   .visits {
     display: none;
   }

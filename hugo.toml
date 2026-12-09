@@ -16,6 +16,11 @@ enableRobotsTXT = true
   # amethyst, midnight, gold. Set on <html data-mako-theme="...">.
   theme = ""
 
+  # The "Painted" window between Time and Visits: miniatures painted since the
+  # Hobbinomicon started. Add `count = 123` to show it; bump it as you go.
+  [params.painted]
+    since = "Sep 2025"
+
 # The right-hand command menu. Hugo-ism: menus are declared in config and
 # rendered with `site.Menus.main`; `weight` sets order.
 [menus]
