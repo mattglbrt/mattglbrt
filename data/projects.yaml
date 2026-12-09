@@ -33,10 +33,22 @@ sites:
     orb: independent
 
 elsewhere:
-  - name: YouTube
-    id: youtube
+  - name: "YouTube: The Hobbinomicon"
+    id: youtube-hobbinomicon
     url: https://www.youtube.com/@Hobbinomicon
-    blurb: The Hobbinomicon channel.
+    blurb: Miniature painting videos.
+    orb: summon
+
+  - name: "YouTube: Alone in the Dungeon"
+    id: youtube-aloneinthedungeon
+    url: https://www.youtube.com/@aloneinthedungeon
+    blurb: Solo adventures on video.
+    orb: summon
+
+  - name: "YouTube: Alone in the Dungeon: KDM"
+    id: youtube-aitd-kdm
+    url: https://www.youtube.com/@AITD-KDM
+    blurb: Kingdom Death campaign videos.
     orb: summon
 
   - name: Instagram
