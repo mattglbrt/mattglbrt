@@ -8,6 +8,8 @@ materia:
   - { orb: magic, label: Painter }
   - { orb: command, label: Writer }
   - { orb: summon, label: Game master }
+  - { orb: support, label: Sculptor }
+  - { orb: independent, label: Seeker }
 ---
 
 <!-- TODO(Matt): draft bio. Rewrite in your voice; keep it back-of-the-book short. -->

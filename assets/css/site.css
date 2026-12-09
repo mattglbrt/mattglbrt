@@ -116,12 +116,16 @@ a.mako-list-item {
 
 .status-head {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   gap: 22px;
 }
 
+.mako-portrait {
+  flex-shrink: 0;
+}
+
 .status-id {
+  flex: 1 1 0;
   display: grid;
   gap: 8px;
   min-width: 0;
@@ -329,6 +333,25 @@ a.project:focus-visible .project-blurb {
   .mako-portrait {
     width: 72px;
     height: 80px;
+  }
+
+  /* Portrait + name on one row, the materia line full-width beneath. */
+  .status-head {
+    flex-wrap: wrap;
+    gap: 12px 16px;
+  }
+
+  .status-id {
+    display: contents;
+  }
+
+  .name {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .equip {
+    flex-basis: 100%;
   }
 
   .post {
