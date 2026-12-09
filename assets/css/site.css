@@ -455,6 +455,12 @@ a.project:focus-visible .project-blurb {
     order: -1;
   }
 
+  /* On phones the glove follows the scroll (scroll-cursor.html). A tap
+     leaves :hover stuck on a row, which would draw a second glove. */
+  main .mako-list-item:hover:not([data-highlighted])::before {
+    opacity: 0;
+  }
+
   .foot {
     padding: 12px 16px 32px;
     font-size: 16px;
