@@ -104,8 +104,13 @@ a.mako-list-item {
   padding-bottom: 4px;
 }
 
-.clock .mako-num {
+.clock .mako-num,
+.visits .mako-num {
   color: var(--mako-ink);
+}
+
+.visits[hidden] {
+  display: none;
 }
 
 /* ---------- status window (the bio) ---------- */
@@ -321,7 +326,8 @@ a.project:focus-visible .project-blurb {
     gap: 0 34px;
   }
 
-  .clock {
+  .clock,
+  .visits {
     display: none;
   }
 

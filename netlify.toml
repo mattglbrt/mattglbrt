@@ -22,3 +22,6 @@
   to = "https://yellowimp.com/commissions?utm_source=mattglbrt&utm_medium=referral&utm_campaign=commissions-redirect"
   status = 301
   force = true
+
+[functions]
+  directory = "netlify/functions"
