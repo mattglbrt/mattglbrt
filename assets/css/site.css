@@ -109,10 +109,6 @@ a.mako-list-item {
   color: var(--mako-ink);
 }
 
-.visits[hidden] {
-  display: none;
-}
-
 /* ---------- status window (the bio) ---------- */
 
 .status {
