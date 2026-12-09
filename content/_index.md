@@ -6,7 +6,6 @@ portrait: ""
 # The materia line under the name. Labels are yours to change.
 materia:
   - { orb: magic, label: Painter }
-  - { orb: command, label: Writer }
   - { orb: summon, label: Game master }
   - { orb: support, label: Sculptor }
   - { orb: independent, label: Seeker }

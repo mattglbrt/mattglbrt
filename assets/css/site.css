@@ -104,6 +104,13 @@ a.mako-list-item {
   padding-bottom: 4px;
 }
 
+/* One glove at a time: while another menu item is hovered or focused,
+   hide the glove on the current page's item. */
+.menu .mako-list:has(.mako-list-item:hover, .mako-list-item:focus-visible)
+  .mako-list-item[data-selected]:not(:hover):not(:focus-visible)::before {
+  opacity: 0;
+}
+
 .clock .mako-num,
 .visits .mako-num {
   color: var(--mako-ink);
