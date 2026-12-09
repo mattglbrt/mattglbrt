@@ -20,19 +20,19 @@ sites:
     id: hobbinomicon
     url: https://hobbinomicon.com/
     blurb: Miniature painting, start to finish.
-    orb: magic
+    orb: summon
 
   - name: Alone in the Dungeon
     id: aloneinthedungeon
     url: https://aloneinthedungeon.com/
     blurb: Solo tabletop adventures, played and written up.
-    orb: command
+    orb: independent
 
   - name: Yellow Imp
     id: yellowimp
     url: https://yellowimp.com/
     blurb: The painting studio. Commission waitlist lives here.
-    orb: independent
+    orb: command
 
 elsewhere:
   - name: "YouTube: The Hobbinomicon"
@@ -45,20 +45,20 @@ elsewhere:
     id: youtube-aloneinthedungeon
     url: https://www.youtube.com/@aloneinthedungeon
     blurb: Solo adventures on video.
-    orb: summon
+    orb: independent
 
   - name: "YouTube: Alone in the Dungeon: KDM"
     id: youtube-aitd-kdm
     url: https://www.youtube.com/@AITD-KDM
     blurb: Kingdom Death, exclusively. Subscribe ahead of launch.
-    orb: summon
+    orb: independent
     soon: true
 
   - name: Instagram
     id: instagram
     url: https://www.instagram.com/hobbinomicon/
     blurb: "@hobbinomicon — work in progress shots."
-    orb: support
+    orb: summon
 
   - name: Discord
     id: discord
