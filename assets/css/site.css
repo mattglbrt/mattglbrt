@@ -117,7 +117,19 @@ a.mako-list-item {
   color: var(--mako-ink);
 }
 
+a.painted {
+  display: block;
+  text-decoration: none;
+  color: var(--mako-ink);
+}
+
+a.painted:hover .painted-since,
+a.painted:focus-visible .painted-since {
+  color: var(--mako-ink-label-hi);
+}
+
 .painted-since {
+  display: block;
   color: var(--mako-ink-muted);
   font-size: 18px;
   line-height: 1;
@@ -300,6 +312,21 @@ a.project:focus-visible .project-blurb {
   height: auto;
   display: block;
   border: 2px solid var(--mako-border-light);
+}
+
+.painted-total {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.prose .painted-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.painted-list li + li {
+  margin-top: 0.2em;
 }
 
 /* ---------- footer ---------- */

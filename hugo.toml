@@ -16,8 +16,8 @@ enableRobotsTXT = true
   # amethyst, midnight, gold. Set on <html data-mako-theme="...">.
   theme = ""
 
-  # The "Painted" window between Time and Visits: miniatures painted since the
-  # Hobbinomicon started. Add `count = 123` to show it; bump it as you go.
+  # The "Painted" window between Time and Visits. The count is added up from
+  # data/painted.yaml (the "Finished miniatures" log post shows the same list).
   [params.painted]
     since = "Sep 2025"
 
