@@ -11,8 +11,10 @@ materia:
   - { orb: independent, label: Seeker }
 ---
 
-<!-- TODO(Matt): draft bio. Rewrite in your voice; keep it back-of-the-book short. -->
+I started painting miniatures when I was 10 years old. It's something that
+has stuck with me my entire life, and now, besides my wife and kids, it's the
+biggest part of my life.
 
-I paint miniatures, write about solo dungeon crawls, and run games at
-the table. One pair of hands makes all of this. Below are the doors out
-to everything I'm working on.
+I was a long-time wargamer, but I realized my heart really lies in
+world-building, role-playing, and Dungeons & Dragons. D&D in the
+all-encompassing sense.
