@@ -40,7 +40,7 @@ elsewhere:
   - name: "YouTube: The Hobbinomicon"
     id: youtube-hobbinomicon
     url: https://www.youtube.com/@Hobbinomicon
-    blurb: Miniature painting videos.
+    blurb: "me rambling in front of the camera while painting miniatures and making terrain"
     orb: summon
 
   - name: "YouTube: Alone in the Dungeon"
