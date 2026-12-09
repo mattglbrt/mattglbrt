@@ -117,6 +117,14 @@ a.mako-list-item {
   color: var(--mako-ink);
 }
 
+.painted .mako-stat-row {
+  align-items: center;
+}
+
+.painted-label {
+  line-height: 1.1;
+}
+
 a.painted {
   display: block;
   text-decoration: none;
