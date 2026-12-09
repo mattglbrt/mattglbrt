@@ -1,0 +1,10 @@
+<footer class="foot">
+  <p>All artwork and creative content by Matt Gilbert — no AI-generated art.</p>
+  <p class="mako-muted">
+    Menus by <a href="https://materia-ui.com">materia-ui</a> (MIT, Bruce Blay) ·
+    Reactor7 font by <a href="https://fontstruct.com/fontstructors/caveras">Caveras</a>
+    (<a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a>) ·
+    Unofficial fan styling; Final Fantasy VII is a trademark of Square Enix.
+  </p>
+  <p class="mako-muted">© {{ now.Year }} Matt Gilbert · built with <a href="https://gohugo.io">Hugo</a>{{ with site.GetPage "/log" }}{{ with .OutputFormats.Get "rss" }} · <a href="{{ .RelPermalink }}">RSS</a>{{ end }}{{ end }}</p>
+</footer>

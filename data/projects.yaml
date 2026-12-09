@@ -1,0 +1,39 @@
+# The doors out. Order here = order on the page.
+# Fields:
+#   name  — shown in the menu
+#   url   — leave "" to show the entry greyed out (not linked yet)
+#   blurb — one short line
+#   orb   — materia color: magic (green), support (blue), command (yellow),
+#           independent (purple), summon (red)
+#
+# TODO(Matt): every url and blurb below is a placeholder until you confirm it.
+
+- name: The Hobbinomicon
+  url: https://www.youtube.com/@Hobbinomicon
+  blurb: Miniature painting on YouTube.
+  orb: magic
+
+- name: Alone in the Dungeon
+  url: https://aloneinthedungeon.com
+  blurb: Solo tabletop adventures, played and written up.
+  orb: command
+
+- name: "Alone in the Dungeon: KDM"
+  url: https://www.youtube.com/channel/UC8605grw5cw-xlThSBW304g
+  blurb: Kingdom Death campaign videos.
+  orb: summon
+
+- name: Yellow Imp
+  url: https://yellowimp.com
+  blurb: The painting studio. Commission waitlist lives here.
+  orb: independent
+
+- name: Buzzard's Trading Post
+  url: ""
+  blurb: Painted minis and spare bits for sale.
+  orb: support
+
+- name: Substack
+  url: ""
+  blurb: The newsletter. First issues coming.
+  orb: command

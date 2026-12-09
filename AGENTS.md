@@ -14,9 +14,6 @@
 
 ## Commands
 
-- `pnpm install --frozen-lockfile`
-- `pnpm format`
-- `pnpm lint`
-- `pnpm check`
-- `pnpm build`
-- `pnpm assets:fonts` after changing CJK font coverage
+- `pnpm install`
+- `pnpm dev` (hugo server -D)
+- `pnpm build` (hugo --gc --minify -> public/)

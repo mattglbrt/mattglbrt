@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale }}"{{ with site.Params.theme }} data-mako-theme="{{ . }}"{{ end }}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+  {{- $desc := site.Params.description }}
+  {{- if not .IsHome }}{{ with .Description }}{{ $desc = . }}{{ else }}{{ with .Summary }}{{ $desc = . | plainify }}{{ end }}{{ end }}{{ end }}
+  <meta name="description" content="{{ $desc }}">
+  <meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }}{{ end }}">
+  <meta property="og:description" content="{{ $desc }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta name="theme-color" content="#000000">
+  {{/* materia-ui-css, served from node_modules via the mount in hugo.toml */}}
+  <link rel="stylesheet" href="{{ "materia/mako.min.css" | relURL }}">
+  {{/* Hugo-ism: resources.Get pulls from assets/; minify + fingerprint gives a
+       cache-busting file name like site.3f2a….css */}}
+  {{ with resources.Get "css/site.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+  {{ end }}
+  {{ with site.GetPage "/log" }}{{ with .OutputFormats.Get "rss" }}
+  <link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }} · Log">
+  {{ end }}{{ end }}
+</head>
+<body class="mako-root">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="shell">
+    <aside class="side">
+      {{ partial "menu.html" . }}
+      {{ partial "clock.html" . }}
+    </aside>
+    <main id="main" class="stage">
+      {{ block "main" . }}{{ end }}
+    </main>
+  </div>
+  {{ partial "footer.html" . }}
+</body>
+</html>

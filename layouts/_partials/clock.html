@@ -1,0 +1,20 @@
+{{/* The little "Time" window under the menu: the visitor's own clock. */}}
+<div class="mako-window mako-window--compact clock" aria-hidden="true">
+  <div class="mako-stat-row">
+    <span class="mako-label">Time</span>
+    <span class="mako-num" data-clock>--:--:--</span>
+  </div>
+</div>
+<script>
+  (() => {
+    const el = document.querySelector("[data-clock]");
+    if (!el) return;
+    const pad = (n) => String(n).padStart(2, "0");
+    const tick = () => {
+      const d = new Date();
+      el.textContent = `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+    };
+    tick();
+    setInterval(tick, 1000);
+  })();
+</script>

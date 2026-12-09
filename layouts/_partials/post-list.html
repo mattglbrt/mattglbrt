@@ -1,0 +1,14 @@
+{{/* Takes a list of pages. */}}
+<ul class="mako-list posts">
+  {{ range . }}
+    <li>
+      <a class="mako-list-item post" href="{{ .RelPermalink }}">
+        <span class="post-text">
+          <span class="post-title">{{ .Title }}{{ if .Draft }} <span class="mako-red">(draft)</span>{{ end }}</span>
+          {{ with .Summary }}<span class="post-summary">{{ . | plainify | truncate 140 }}</span>{{ end }}
+        </span>
+        <time class="mako-num post-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>
+      </a>
+    </li>
+  {{ end }}
+</ul>
