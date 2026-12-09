@@ -2,7 +2,7 @@
 title: Bio
 # Portrait: drop an image in static/images/ and set the path, e.g.
 # portrait: /images/matt.jpg   (until then the window shows "MG")
-portrait: ""
+portrait: /images/portrait.jpg
 # The materia line under the name. Labels are yours to change.
 materia:
   - { orb: magic, label: Painter }
