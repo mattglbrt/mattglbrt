@@ -23,6 +23,7 @@ Where things live
     data/projects.yaml       the links: Projects + Elsewhere windows (UTM tags
                              are added automatically; `soon: true` adds a badge)
     data/painted.yaml        the painting log (see below)
+    data/progress.yaml       daily painting check-ins (see below)
     hugo.toml                site title, menu, theme color, npm mount
     layouts/                 templates (baseof, home, section, page, 404,
                              _partials/, _shortcodes/)
@@ -79,6 +80,33 @@ qty (1 when left off). "since Sep 2025" comes from hugo.toml ->
 data/painted.yaml is the log of record. It was imported once from Matt's
 "Painting Log - Sheet1.csv" (2026-12-09); the sheet is retired, so update
 this file, not the sheet.
+
+
+Daily painting check-ins
+------------------------
+
+data/progress.yaml feeds the "Painting progress" post
+(/log/painting-progress/): one entry per check-in, shown newest first, with a
+streak (days in a row with a check-in) and a count of days logged.
+
+    - date: "2026-12-10"
+      on: "Night Goblins"
+      text: |
+        Basecoated the skin, first wash on the cloth.
+      image: /images/progress/2026-12-10.jpg
+
+Only date and text are needed. `on` is what's on the desk; `image` is an
+optional photo saved in static/images/progress/. text takes markdown and can
+run several lines (keep them indented under `text: |`).
+
+The streak counts back from the newest check-in, one day at a time. Two
+check-ins on the same day count as one day. Miss a day and it shows 0 (the
+page checks against today's date, so it resets even before the next deploy).
+A finished mini also goes in data/painted.yaml; that's what the Painted Minis
+count reads.
+
+The post is a draft until the first check-in: after adding it, set
+`draft: false` in content/log/painting-progress.md.
 
 
 Changing the window color

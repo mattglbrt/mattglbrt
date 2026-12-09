@@ -1,0 +1,14 @@
+# Daily painting progress — one check-in per entry. The "Painting progress"
+# log post (/log/painting-progress/) shows these newest first.
+#
+#   - date: "2026-12-09"        the day, YYYY-MM-DD in quotes
+#     on: "Night Goblins"       optional: what's on the desk
+#     text: |                   what got done; markdown OK, several lines fine
+#       Basecoated the skin, first wash on the cloth.
+#     image: /images/progress/2026-12-09.jpg   optional photo in
+#                                              static/images/progress/
+#
+# Finished something? Add it to data/painted.yaml too; that's what the
+# Painted Minis count reads.
+
+[]

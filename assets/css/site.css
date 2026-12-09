@@ -337,6 +337,44 @@ a.project:focus-visible .project-blurb {
   margin-top: 0.2em;
 }
 
+.progress-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  margin-bottom: 0.4em;
+}
+
+.streak-unit {
+  font-size: 0.7em;
+}
+
+.checkin + .checkin {
+  margin-top: 1.1em;
+  padding-top: 0.9em;
+  border-top: 2px solid var(--mako-border-inner);
+}
+
+.prose .checkin-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  margin-top: 0;
+  font-size: 1em;
+}
+
+.checkin-head .mako-num {
+  color: var(--mako-ink);
+}
+
+.checkin-on {
+  color: var(--mako-ink-label);
+}
+
+.checkin > * + * {
+  margin-top: 0.5em;
+}
+
 /* ---------- footer ---------- */
 
 .foot {

@@ -1,0 +1,60 @@
+{{/* Renders data/progress.yaml (daily painting check-ins), newest first,
+     with a streak: consecutive days with a check-in, counting back from the
+     latest one. Used by content/log/painting-progress.md.
+     The streak is worked out here at build time; a small script then checks
+     it against today's date, so a missed day shows 0 even before the next
+     build. */}}
+{{ $items := hugo.Data.progress | default slice }}
+{{ if $items }}
+  {{/* Unique days, newest first. */}}
+  {{ $days := slice }}
+  {{ range $items }}{{ $days = $days | append ((time.AsTime (string .date)).Format "2006-01-02") }}{{ end }}
+  {{ $days = sort (uniq $days) "value" "desc" }}
+
+  {{/* Count back from the newest day while each day is the one before. */}}
+  {{ $streak := 1 }}
+  {{ $prev := index $days 0 }}
+  {{ $going := true }}
+  {{ range after 1 $days }}
+    {{ if $going }}
+      {{ if eq . ((time.AsTime $prev).AddDate 0 0 -1 | time.Format "2006-01-02") }}
+        {{ $streak = add $streak 1 }}{{ $prev = . }}
+      {{ else }}
+        {{ $going = false }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+
+  <div class="progress-stats" data-streak="{{ $streak }}" data-latest="{{ index $days 0 }}">
+    <p class="painted-total"><span class="mako-label">Streak</span> <span class="mako-num" data-streak-out>{{ printf "%04d" $streak }}</span> <span class="mako-muted streak-unit">days</span></p>
+    <p class="painted-total"><span class="mako-label">Days logged</span> <span class="mako-num">{{ printf "%04d" (len $days) }}</span></p>
+  </div>
+  <script>
+    (() => {
+      const box = document.querySelector("[data-streak]");
+      const out = document.querySelector("[data-streak-out]");
+      if (!box || !out) return;
+      const pad = (n) => String(n).padStart(2, "0");
+      const day = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+      const today = new Date();
+      const yesterday = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 1);
+      const latest = box.dataset.latest;
+      // Still alive if the latest check-in is today or yesterday.
+      if (latest !== day(today) && latest !== day(yesterday)) out.textContent = "0000";
+    })();
+  </script>
+
+  {{ range sort $items "date" "desc" }}
+    {{ $d := time.AsTime (string .date) }}
+    <section class="checkin">
+      <h2 class="checkin-head">
+        <time class="mako-num" datetime="{{ $d.Format "2006-01-02" }}">{{ $d.Format "2006.01.02" }}</time>
+        {{ with .on }}<span class="checkin-on">{{ . }}</span>{{ end }}
+      </h2>
+      {{ with .text }}{{ . | markdownify }}{{ end }}
+      {{ with .image }}<img src="{{ . | relURL }}" alt="Painting progress, {{ $d.Format "2 January 2006" }}" loading="lazy">{{ end }}
+    </section>
+  {{ end }}
+{{ else }}
+  <p class="mako-muted">No check-ins yet.</p>
+{{ end }}
