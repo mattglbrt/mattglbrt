@@ -18,13 +18,17 @@ Quick start
 Where things live
 -----------------
 
-    content/_index.md        the bio (front matter: tagline, portrait, materia)
+    content/_index.md        the bio (front matter: portrait, materia line)
     content/log/*.md         log posts; file name = URL (/log/<file-name>/)
-    data/projects.yaml       the project links (name, url, blurb, orb color)
+    data/projects.yaml       the links: Projects + Elsewhere windows (UTM tags
+                             are added automatically; `soon: true` adds a badge)
+    data/painted.yaml        the painting log (see below)
     hugo.toml                site title, menu, theme color, npm mount
-    layouts/                 templates (baseof, home, section, page, 404, _partials/)
+    layouts/                 templates (baseof, home, section, page, 404,
+                             _partials/, _shortcodes/)
     assets/css/site.css      layout on top of mako.css
-    static/                  files copied as-is (put images in static/images/)
+    static/images/           portrait.jpg and any post images
+    netlify/functions/       hits.mjs, the Visits counter (Netlify Blobs)
 
 
 Writing a post
@@ -34,6 +38,50 @@ Writing a post
 
 Set `draft: false` (or delete the line) when it is ready. Drafts show only in
 `pnpm dev`.
+
+
+Updating the painting log
+-------------------------
+
+The "Painted Minis" window and the "Finished miniatures" post
+(/log/finished-miniatures/) both read data/painted.yaml. Add to that file and
+both update; nothing else to edit.
+
+Add one entry per finished model. Order doesn't matter; the post sorts by month.
+
+    - date: "2026-12"
+      name: "Goblin Shaman"
+
+A batch or several of the same model: add qty.
+
+    - date: "2026-12"
+      name: "Night Goblins"
+      qty: 10
+
+Optional note, shown after the name:
+
+    - date: "2026-12"
+      name: "Night Goblins"
+      qty: 10
+      note: "commission"
+
+Rules:
+  - date is "YYYY-MM" in quotes (a full "YYYY-MM-DD" also works).
+  - Leave qty off for a single model. Two of the same model in a month:
+    one entry with qty: 2, not two entries.
+  - Keep the quotes around names (apostrophes like Goobin's are fine inside).
+  - Indent with two spaces, no tabs.
+
+Check it with `pnpm dev`, then commit and push. The total is the sum of every
+qty (1 when left off). "since Sep 2025" comes from hugo.toml ->
+[params.painted] since.
+
+Bulk update from the spreadsheet: the log started life as "Painting Log -
+Sheet1.csv" (months down the side, one project per cell, "x6" for batches).
+Hand Claude the updated CSV and ask for a re-import; it rewrites
+data/painted.yaml from it. A re-import replaces the file, so make the typo
+fixes from 2026-12-09 in the sheet too (Cavalry, Soulless, Guardians, Seeker,
+Minicrate), or they come back.
 
 
 Changing the window color
