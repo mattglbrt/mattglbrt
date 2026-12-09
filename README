@@ -76,12 +76,9 @@ Check it with `pnpm dev`, then commit and push. The total is the sum of every
 qty (1 when left off). "since Sep 2025" comes from hugo.toml ->
 [params.painted] since.
 
-Bulk update from the spreadsheet: the log started life as "Painting Log -
-Sheet1.csv" (months down the side, one project per cell, "x6" for batches).
-Hand Claude the updated CSV and ask for a re-import; it rewrites
-data/painted.yaml from it. A re-import replaces the file, so make the typo
-fixes from 2026-12-09 in the sheet too (Cavalry, Soulless, Guardians, Seeker,
-Minicrate), or they come back.
+data/painted.yaml is the log of record. It was imported once from Matt's
+"Painting Log - Sheet1.csv" (2026-12-09); the sheet is retired, so update
+this file, not the sheet.
 
 
 Changing the window color
