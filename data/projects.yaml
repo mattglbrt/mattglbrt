@@ -6,6 +6,8 @@
 #   url   — plain URL, no tracking params. The template adds
 #           utm_source=mattglbrt&utm_medium=referral&utm_campaign=bio&utm_content=<id>
 #           Leave "" to show the entry greyed out with "Soon".
+#   soon  — true shows the "Soon" badge on a live link (e.g. a channel that
+#           exists but hasn't launched)
 #   id    — short tag used as utm_content, so analytics shows which link was clicked
 #   blurb — one short line
 #   orb   — materia color: magic (green), support (blue), command (yellow),
@@ -48,8 +50,9 @@ elsewhere:
   - name: "YouTube: Alone in the Dungeon: KDM"
     id: youtube-aitd-kdm
     url: https://www.youtube.com/@AITD-KDM
-    blurb: Kingdom Death campaign videos.
+    blurb: Kingdom Death, exclusively. Subscribe ahead of launch.
     orb: summon
+    soon: true
 
   - name: Instagram
     id: instagram
