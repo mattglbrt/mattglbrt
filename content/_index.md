@@ -15,6 +15,5 @@ I started painting miniatures when I was 10 years old. It's something that
 has stuck with me my entire life, and now, besides my wife and kids, it's the
 biggest part of my life.
 
-I was a long-time wargamer, but I realized my heart really lies in
-world-building, role-playing, and Dungeons & Dragons. D&D in the
-all-encompassing sense.
+I love world-building, TTRPGs, indie sculptors, and small indie games.
+Welcome to my corner of the internet.
