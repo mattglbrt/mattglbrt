@@ -32,24 +32,12 @@
 {{/* The doors out. Hugo-ism: data/projects.yaml is available as hugo.Data.projects. */}}
 <section id="projects" class="mako-window projects" aria-labelledby="projects-h">
   <h2 id="projects-h" class="mako-label">Projects</h2>
-  <ul class="mako-list">
-    {{ range hugo.Data.projects }}
-      <li>
-        {{ if .url }}
-        <a class="mako-list-item project" href="{{ .url }}">
-        {{ else }}
-        <span class="mako-list-item project" data-disabled aria-disabled="true">
-        {{ end }}
-          <span class="mako-materia-orb mako-materia-orb--{{ .orb | default "magic" }}" aria-hidden="true"></span>
-          <span class="project-text">
-            <span class="project-name">{{ .name }}</span>
-            {{ with .blurb }}<span class="project-blurb">{{ . }}</span>{{ end }}
-          </span>
-          {{ if not .url }}<span class="mako-label soon">Soon</span>{{ end }}
-        {{ if .url }}</a>{{ else }}</span>{{ end }}
-      </li>
-    {{ end }}
-  </ul>
+  {{ partial "link-list.html" hugo.Data.projects.sites }}
+</section>
+
+<section id="elsewhere" class="mako-window projects" aria-labelledby="elsewhere-h">
+  <h2 id="elsewhere-h" class="mako-label">Elsewhere</h2>
+  {{ partial "link-list.html" hugo.Data.projects.elsewhere }}
 </section>
 
 {{/* Latest log posts — the window only appears once a post is published. */}}

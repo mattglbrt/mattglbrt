@@ -13,12 +13,12 @@
 # Commissions moved to Yellow Imp (Aug 2026).
 [[redirects]]
   from = "/commissions"
-  to = "https://yellowimp.com/commissions"
+  to = "https://yellowimp.com/commissions?utm_source=mattglbrt&utm_medium=referral&utm_campaign=commissions-redirect"
   status = 301
   force = true
 
 [[redirects]]
   from = "/commissions/*"
-  to = "https://yellowimp.com/commissions"
+  to = "https://yellowimp.com/commissions?utm_source=mattglbrt&utm_medium=referral&utm_campaign=commissions-redirect"
   status = 301
   force = true

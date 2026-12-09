@@ -1,39 +1,52 @@
-# The doors out. Order here = order on the page.
+# The doors out. Two groups, each its own window on the home page.
+# Order here = order on the page.
+#
 # Fields:
 #   name  — shown in the menu
-#   url   — leave "" to show the entry greyed out (not linked yet)
+#   url   — plain URL, no tracking params. The template adds
+#           utm_source=mattglbrt&utm_medium=referral&utm_campaign=bio&utm_content=<id>
+#           Leave "" to show the entry greyed out with "Soon".
+#   id    — short tag used as utm_content, so analytics shows which link was clicked
 #   blurb — one short line
 #   orb   — materia color: magic (green), support (blue), command (yellow),
 #           independent (purple), summon (red)
 #
-# TODO(Matt): every url and blurb below is a placeholder until you confirm it.
+# TODO(Matt): blurbs are drafts — rewrite as you like.
 
-- name: The Hobbinomicon
-  url: https://www.youtube.com/@Hobbinomicon
-  blurb: Miniature painting on YouTube.
-  orb: magic
+sites:
+  - name: The Hobbinomicon
+    id: hobbinomicon
+    url: https://hobbinomicon.com/
+    blurb: Miniature painting, start to finish.
+    orb: magic
 
-- name: Alone in the Dungeon
-  url: https://aloneinthedungeon.com
-  blurb: Solo tabletop adventures, played and written up.
-  orb: command
+  - name: Alone in the Dungeon
+    id: aloneinthedungeon
+    url: https://aloneinthedungeon.com/
+    blurb: Solo tabletop adventures, played and written up.
+    orb: command
 
-- name: "Alone in the Dungeon: KDM"
-  url: https://www.youtube.com/channel/UC8605grw5cw-xlThSBW304g
-  blurb: Kingdom Death campaign videos.
-  orb: summon
+  - name: Yellow Imp
+    id: yellowimp
+    url: https://yellowimp.com/
+    blurb: The painting studio. Commission waitlist lives here.
+    orb: independent
 
-- name: Yellow Imp
-  url: https://yellowimp.com
-  blurb: The painting studio. Commission waitlist lives here.
-  orb: independent
+elsewhere:
+  - name: YouTube
+    id: youtube
+    url: https://www.youtube.com/@Hobbinomicon
+    blurb: The Hobbinomicon channel.
+    orb: summon
 
-- name: Buzzard's Trading Post
-  url: ""
-  blurb: Painted minis and spare bits for sale.
-  orb: support
+  - name: Instagram
+    id: instagram
+    url: https://www.instagram.com/hobbinomicon/
+    blurb: "@hobbinomicon — work in progress shots."
+    orb: support
 
-- name: Substack
-  url: ""
-  blurb: The newsletter. First issues coming.
-  orb: command
+  - name: Discord
+    id: discord
+    url: https://discord.gg/5YnP7KrQH3
+    blurb: Come hang out.
+    orb: magic

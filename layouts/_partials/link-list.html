@@ -1,0 +1,25 @@
+{{/* Renders one group from data/projects.yaml as a menu list.
+     Every outbound URL gets UTM tags so the destination's analytics can see
+     the visit came from this site, and which link (utm_content) was clicked.
+     Hugo-ism: `cond` is Hugo's inline if/else; `printf` builds the string. */}}
+<ul class="mako-list">
+  {{ range . }}
+    <li>
+      {{ if .url }}
+        {{ $sep := cond (strings.Contains .url "?") "&" "?" }}
+        {{ $id := .id | default (urlize .name) }}
+        {{ $href := printf "%s%sutm_source=mattglbrt&utm_medium=referral&utm_campaign=bio&utm_content=%s" .url $sep $id }}
+        <a class="mako-list-item project" href="{{ $href }}">
+      {{ else }}
+        <span class="mako-list-item project" data-disabled aria-disabled="true">
+      {{ end }}
+          <span class="mako-materia-orb mako-materia-orb--{{ .orb | default "magic" }}" aria-hidden="true"></span>
+          <span class="project-text">
+            <span class="project-name">{{ .name }}</span>
+            {{ with .blurb }}<span class="project-blurb">{{ . }}</span>{{ end }}
+          </span>
+          {{ if not .url }}<span class="mako-label soon">Soon</span>{{ end }}
+      {{ if .url }}</a>{{ else }}</span>{{ end }}
+    </li>
+  {{ end }}
+</ul>
