@@ -44,8 +44,9 @@ elsewhere:
   - name: "YouTube: Alone in the Dungeon"
     id: youtube-aloneinthedungeon
     url: https://www.youtube.com/@aloneinthedungeon
-    blurb: Solo adventures on video.
+    blurb: Solo adventures on video. Subscribe ahead of launch.
     orb: independent
+    soon: true
 
   - name: "YouTube: Alone in the Dungeon: KDM"
     id: youtube-aitd-kdm
