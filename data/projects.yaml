@@ -27,13 +27,13 @@ sites:
   - name: Alone in the Dungeon
     id: aloneinthedungeon
     url: https://aloneinthedungeon.com/
-    blurb: Solo tabletop adventures, played and written up.
+    blurb: "all things TTRPG but with a primary focus on solo play and Dungeon mastering tips that can be used for groups. I also cover solo playing wargames."
     orb: independent
 
   - name: Yellow Imp
     id: yellowimp
     url: https://yellowimp.com/
-    blurb: The painting studio. Commission waitlist lives here.
+    blurb: "of course I had to start my own miniatures company. Right now I am focused on selling license 3d prints but working on sculpting my own and forming partnership with additional sculptors."
     orb: command
 
 elsewhere:
