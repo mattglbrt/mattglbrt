@@ -4,6 +4,117 @@ Append-only. **Newest entry first.**
 
 ---
 
+## 2026-12-09 (Claude Code) — Love letter scrapped; Hugo + materia-ui bio site built and LIVE; painting log, check-ins, counter
+
+**Context:** Opened on the orchestrator's 11-23 HANDOFF (finish the site that week; Matt to talk to
+Rogue Game Masters first; don't lock templates until he reports back). Matt instead scrapped the
+existing direction: "lets scrape what we have now i have a new idea" — a Hugo site using
+materia-ui.com for the UI.
+
+**What happened:**
+- **PR #3 merged** (Warmachine banner off the live Astro site, verified on mattglbrt.com).
+- Found materia-ui is a React library, but it ships a framework-free CSS package,
+  `@bruceblay/materia-ui-css` (MIT, pinned 0.1.3) — used that, no React. Reactor7 font in it is
+  CC BY-NC-SA: site must stay non-commercial; credited in the footer with an FF7 fan-styling note.
+- Rounds 1–4 mocks, BUILD-PLAN.md, CONTENT-PACK.md, gallery seed → `mocks/archive/`. Astro code
+  deleted; post photos kept in `assets/images/`. Installed Hugo 0.172 (Homebrew).
+- Built on `hugo-rebuild`, iterated with Matt in the local preview, then **PR #4 squash-merged
+  (`819d527`) — new site live on mattglbrt.com**, deploy preview + production smoke-tested
+  (pages, `/api/hits`, `/commissions` 301, www → apex). Follow-up `5c8c6b7` (phone glove) pushed
+  on Matt's "push i".
+- Site contents: bio window (portrait cropped from a family photo to Matt only; materia line
+  Painter · Game master · Sculptor · Seeker; Matt's own bio text verbatim); Projects
+  (hobbinomicon.com, aloneinthedungeon.com, yellowimp.com) and Elsewhere (YouTube @Hobbinomicon,
+  @aloneinthedungeon and @AITD-KDM — both AITD channels linked with a Soon badge — Instagram,
+  Discord); side windows Menu · Time · Painted Minis · Visits.
+- **UTM tags** on every outbound link (`utm_source=mattglbrt&utm_medium=referral&utm_campaign=bio
+  &utm_content=<id>`), added by template; `/commissions` redirect tagged too.
+- **Visits counter:** Netlify Function `/api/hits` + Netlify Blobs, one count per browser session;
+  starts at 4 (preview/production share the store).
+- **Painting log:** imported Matt's "Painting Log - Sheet1.csv" → `data/painted.yaml` (105 minis
+  since Sep 2025; `xN` → qty, repeats merged, typos fixed on Matt's say-so). Drives the
+  Finished miniatures post and the Painted Minis window. Matt: the YAML is now the log of record,
+  the sheet is retired.
+- **Daily check-ins:** `data/progress.yaml` → Painting progress post with a streak (consecutive
+  days; resets to 0 client-side after a missed day). Post is a draft until the first entry.
+  Added **job E (painting check-in)** to the dev-root `/daily` command
+  (`~/Documents/dev/.claude/commands/daily.md`; not in git — backup was in the session scratchpad).
+- Menu glove fixes (Projects scroll-spy; one glove at a time); on phones the glove follows the
+  scroll down the link rows.
+- README rewritten for Hugo, incl. how to update the painting log and check-ins.
+
+**Decisions (Matt):** scrap the love letter/portal mocks; Hugo + materia-ui; bio site + project
+links + occasional log; exact link list (above); AITD + KDM YouTube "soon" but linked; brand orb
+colours (Hobbinomicon red, AITD purple, Yellow Imp yellow); Writer removed from materia; paste his
+copy verbatim (saved as a feedback memory); Painted Minis label on two lines, between Time and
+Visits; push live.
+
+**Handoff items addressed (11-23):** "done this week" — site shipped 12-09. Rogue Game Masters
+outreach: not mentioned this session; the new direction went ahead without it. PR #3 merged.
+HANDOFF.md deleted.
+
+**Artifacts:** `hugo.toml` · `layouts/` · `assets/css/site.css` · `content/_index.md` ·
+`content/log/finished-miniatures.md` · `content/log/painting-progress.md` · `data/projects.yaml`
+· `data/painted.yaml` · `data/progress.yaml` · `netlify/functions/hits.mjs` ·
+`static/images/portrait.jpg` · `mocks/archive/` · PR #4 (https://github.com/mattglbrt/mattglbrt/pull/4).
+
+**Open:** four Elsewhere descriptions still Claude's draft (AITD YouTube, KDM YouTube, Instagram,
+Discord); first check-in will un-draft Painting progress; whether to reset Visits to 0.
+
+---
+
+## 2026-11-17 (Claude Code) — Portal scope taken on; banner removal in PR #3; round-4 mock + build plan drafted
+
+**Context:** Started from the orchestrator's HANDOFF (11-09 planner note plus the
+11-17 strategy-session scope): mattglbrt.com becomes Matt's personal brand page
+and the portal out to his projects; Warmachine is dropped; commissions are closed
+and live at Yellow Imp.
+
+**What happened:** Matt answered the handoff's opening questions, then asked for
+the banner to come down. I reverted `be65160` on `fix/remove-warmachine-banner`
+(layout markup + CSS), `pnpm build` passed, no `warmachine` or `site-cta` strings
+left in `dist/`, and opened PR #3. **The merge was blocked by the permission
+classifier, so PR #3 is still open and the banner is still live.** On Matt's "yes"
+I then wrote a portal-first home mock on the round-3 Fantasy chassis and a draft
+build plan, both on branch `docs/portal-plan`, uncommitted. The mock was opened in
+Matt's browser; I did not review it rendered. Matt has not approved or redlined
+either yet.
+
+**Decisions (Matt, 2026-11-17):**
+- "resume hugo redisign and meet it there": the portal scope is met in the Hugo
+  rebuild, not on the Astro site.
+- KDM channel is "Alone in the Dungeon: KDM",
+  https://www.youtube.com/channel/UC8605grw5cw-xlThSBW304g.
+- Tables Edge and MiniTrukk: "nothing". No Everyway link.
+- "This site should be a portal page first with not much writing."
+- "No gallery work yet."
+
+**Decisions (mine, in the drafts, for Matt to confirm):** the doors reuse the
+round-3 feature-teaser grid with catalog icons and a legend; promo slot, product
+box, gallery/Chronicle teasers and hand-fed caps boxes are removed because they
+sell, go stale or point at dropped things; latest upload per channel comes from
+RSS so nothing needs feeding; guestbook + counter are phase 2; `/work` waits on
+photography; Chronicle is cut.
+
+**Artifacts:** `mocks/round4-portal-home.html` · `BUILD-PLAN.md` · PR #3
+(https://github.com/mattglbrt/mattglbrt/pull/3).
+
+**Handoff items addressed:** §4.1 banner: done in PR #3, not merged. §5 questions
+1–4 and 6 answered (above); question 5 (writing split with Alone in the Dungeon)
+answered only as "not much writing" here. "A short build plan agreed with Matt":
+drafted, not yet agreed. §4.2–4.6 (audit, landing, videos channel list,
+`/commissions` redirect) are carried in BUILD-PLAN.md and not built. HANDOFF.md
+deleted; what remains is in STATUS.md and BUILD-PLAN.md.
+
+**Open:** Merge PR #3. Matt's redline of the mock and plan. Buzzard's Trading
+Post eBay URL. Confirm the other URLs in the mock (none from a verified list).
+`../hobbinomicon/voice.md` was not at that path, so the draft copy follows
+claude.md §6 only. `claude.md` §1/§4/§5/§7 and `CONTENT-PACK.md` are out of date
+against the new scope and get updated once the plan is approved.
+`mdggrowth/PROJECTS.md` still does not exist, so no board row was updated.
+
+---
+
 ## 2026-11-04 (Claude Code) — Warmachine channel CTA shipped; first Mac session
 
 **Context:** First session on the Mac, starting from the orchestrator's 10-31
