@@ -63,10 +63,10 @@ elsewhere:
     blurb: "@hobbinomicon — work in progress shots."
     orb: summon
 
-  # TODO(Matt): add a blurb for Substack if you want one.
   - name: Substack
     id: substack
     url: https://substack.com/@mattglbrt
+    blurb: "If Substack is your thing I post a variety of content from my website projects there too."
     orb: support
 
   - name: Discord
