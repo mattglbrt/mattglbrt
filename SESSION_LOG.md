@@ -4,6 +4,35 @@ Append-only. **Newest entry first.**
 
 ---
 
+## 2026-12-10 (Claude Code) — Substack link + blurb, bio opening line, all live
+
+**Context:** Opened on the orchestrator's 12-10 HANDOFF: add Matt's Substack link
+(`https://substack.com/@mattglbrt`) to `data/projects.yaml`, ask "post it?" before pushing to
+`main`. Setting up Substack is Matt's #1 task on 12-10.
+
+**What happened:**
+- **Substack link** added to the Elsewhere window (between Instagram and Discord), id `substack`,
+  blue (`support`) orb, URL exactly as given; the template adds the UTM tags. `1d26842`, pushed on
+  Matt's "yesh push it" (the push also carried the unpushed 12-09 docs commit `ddd58fe`).
+- **Bio opening line:** "Hobbying from the deep end of the dungeon." added verbatim as the first
+  paragraph of `content/_index.md`, rest of the bio untouched. `6116579`, pushed on "push it live baby".
+- **Substack blurb:** Matt's text was "If your stubstack is your think I post a variety of content
+  from my website projects there too." Held it back from the push and asked about the two typos;
+  Matt said "yes" to "If Substack is your thing I post a variety of content from my website
+  projects there too." `6c6784f`, pushed.
+- Matt confirmed the 4 remaining `projects.yaml` descriptions (AITD YouTube, KDM YouTube,
+  Instagram, Discord) are already his: "i think you already have my descriptions in place". That
+  Next item is dropped.
+- Memory updated: paste Matt's copy verbatim, but ask about obvious typos before publishing.
+- Ran `hugo server -D` locally for Matt's review, stopped at wrap.
+
+**Handoff items addressed:** Substack link added, built, committed, and pushed with Matt's go. All done.
+
+**Still open:** the stale header comment in `data/projects.yaml` ("TODO(Matt): blurbs are drafts")
+was left as is; Matt didn't say. Live pages weren't checked after these pushes (build output only).
+
+---
+
 ## 2026-12-09 (Claude Code) — Love letter scrapped; Hugo + materia-ui bio site built and LIVE; painting log, check-ins, counter
 
 **Context:** Opened on the orchestrator's 11-23 HANDOFF (finish the site that week; Matt to talk to
