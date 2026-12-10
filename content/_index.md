@@ -11,6 +11,8 @@ materia:
   - { orb: independent, label: Seeker }
 ---
 
+Hobbying from the deep end of the dungeon.
+
 I started painting miniatures when I was 10 years old. It's something that
 has stuck with me my entire life, and now, besides my wife and kids, it's the
 biggest part of my life.
