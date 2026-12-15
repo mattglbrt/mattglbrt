@@ -37,7 +37,7 @@ landing page** (github.com/mattglbrt); developer notes live in `docs/DEVELOPING.
 
 ## Recently done
 - 2026-12-15 — GitHub profile `README.md` live (`8d1b5a6`); dev notes → `docs/DEVELOPING.md`;
-  ASCII banner dropped (AI art); `CrownAndSkull` repo made private (no IP license). 12-15 handoff closed.
+  ASCII banner dropped (AI art); `CrownAndSkull` repo made private (no IP license). 12-15 handoff closed. Later: section headings renamed (`ace4dd6`).
 - 2026-12-10 — Substack link + blurb in Elsewhere; bio opening line; all pushed live
   (`1d26842`, `6116579`, `6c6784f`). 12-10 handoff closed.
 - 2026-12-09 — Hugo + materia-ui rebuild shipped live; painting log imported (105); check-ins +
