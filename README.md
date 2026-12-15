@@ -21,7 +21,7 @@ Welcome to my corner of the internet.
 
 **Painter · Game master · Sculptor · Seeker**
 
-## The doors out
+## My fun projects
 
 | | |
 |---|---|
@@ -30,7 +30,7 @@ Welcome to my corner of the internet.
 | 👺 **[Yellow Imp](https://yellowimp.com/)** | of course I had to start my own miniatures company. Right now I am focused on selling license 3d prints but working on sculpting my own and forming partnership with additional sculptors. |
 | 🏰 **[mattglbrt.com](https://mattglbrt.com/)** | The bio, every link, and the [finished miniatures log](https://mattglbrt.com/log/finished-miniatures/). |
 
-## On the YouTube
+## My YouTube Channels
 
 - 🎥 [The Hobbinomicon](https://www.youtube.com/@Hobbinomicon): me rambling in front of the camera while painting miniatures and making terrain
 - 🎥 [Alone in the Dungeon](https://www.youtube.com/@aloneinthedungeon): Solo adventures on video. Subscribe ahead of launch.
