@@ -4,6 +4,32 @@ Append-only. **Newest entry first.**
 
 ---
 
+## 2026-12-15 (Claude Code) — GitHub profile README live; dev notes to docs/DEVELOPING.md
+
+**Context:** Opened on the orchestrator's 12-15 HANDOFF: this repo is `mattglbrt/mattglbrt`, the
+GitHub profile repo, so its README should be a landing page, not developer docs.
+
+**What happened:**
+- `git mv README docs/DEVELOPING.md` (history kept). Nothing in hugo.toml / netlify.toml /
+  package.json referenced the old file. `pnpm build` still clean.
+- New `README.md`: header "Matt Gilbert" + his tagline, shields.io link badges (mattglbrt.com,
+  YouTube, Instagram, Substack, Discord), the bio verbatim, the four materia labels, "The doors
+  out" table (Hobbinomicon, AITD, Yellow Imp, mattglbrt.com) and the three YouTube channels, all
+  blurbs verbatim from `data/projects.yaml`.
+- An ASCII castle banner was built and then removed at Matt's call: it was AI-generated, which
+  clashes with his no-AI-art stance ("good point you can remove the banner actually").
+- "What's in these repos" section cut: Matt wants only repos relevant to gamers. Of the public
+  repos, only CrownAndSkull qualified, and Matt said there's no license to use that IP, so
+  **`mattglbrt/CrownAndSkull` was made private** (0 forks, 0 stars) and left off the README.
+- Committed `8d1b5a6`, pushed on Matt's "post it" (also carried unpushed `ac282b4`). GitHub
+  reports `README.md` as the profile readme.
+
+**Handoff items addressed:** all four (rename to README.md, dev docs moved, landing page written,
+draft shown + build run + push approved). **For the orchestrator:** `/daily` step E should read
+`docs/DEVELOPING.md` (was `README`).
+
+---
+
 ## 2026-12-10 (Claude Code) — Substack link + blurb, bio opening line, all live
 
 **Context:** Opened on the orchestrator's 12-10 HANDOFF: add Matt's Substack link
