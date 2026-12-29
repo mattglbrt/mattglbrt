@@ -1,0 +1,35 @@
+{{/* Works out the painting streak from data/progress.yaml and hands back a
+     dict — it prints nothing. Used by the "Streak" side window and by the
+     progress-list shortcode, so both show the same number.
+
+     Hugo-ism: a partial that ends in `return` acts like a function. Call it
+     as `{{ $s := partial "streak.html" . }}` and read `$s.streak` etc.
+
+     Returns: streak (consecutive days with a check-in, counting back from the
+     latest one), latest ("YYYY-MM-DD" of the newest check-in), days (number of
+     distinct days logged). All zero/empty while there are no check-ins. */}}
+{{ $out := dict "streak" 0 "latest" "" "days" 0 }}
+{{ $items := hugo.Data.progress | default slice }}
+{{ if $items }}
+  {{/* Unique days, newest first. */}}
+  {{ $days := slice }}
+  {{ range $items }}{{ $days = $days | append ((time.AsTime (string .date)).Format "2006-01-02") }}{{ end }}
+  {{ $days = sort (uniq $days) "value" "desc" }}
+
+  {{/* Count back from the newest day while each day is the one before. */}}
+  {{ $streak := 1 }}
+  {{ $prev := index $days 0 }}
+  {{ $going := true }}
+  {{ range after 1 $days }}
+    {{ if $going }}
+      {{ if eq . ((time.AsTime $prev).AddDate 0 0 -1 | time.Format "2006-01-02") }}
+        {{ $streak = add $streak 1 }}{{ $prev = . }}
+      {{ else }}
+        {{ $going = false }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+
+  {{ $out = dict "streak" $streak "latest" (index $days 0) "days" (len $days) }}
+{{ end }}
+{{ return $out }}
