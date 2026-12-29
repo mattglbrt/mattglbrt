@@ -1,34 +1,32 @@
 {{/* "Streak" window between Painted Minis and Visits: consecutive days with
-     a painting check-in (data/progress.yaml). Hidden until the first
-     check-in. Links to the Painting progress post once it's published.
+     a painting check-in (data/progress.yaml). Always shows (0000 before the
+     first check-in). Links to the Painting progress post once it's published.
 
      The number is worked out at build time (partial "streak.html"). The
      script below re-checks every [data-streak] box on the page (this window,
      and the stats on the post) against today's date, so a missed day shows 0
      even before the next build. */}}
 {{ $s := partial "streak.html" . }}
-{{ if $s.days }}
-  {{ $label := printf "Painting streak: %d days" $s.streak }}
-  {{ $body := printf `<span class="mako-stat-row"><span class="mako-label">Streak</span><span class="mako-num" data-streak-out>%04d</span></span><span class="painted-since">days painting</span>` $s.streak | safeHTML }}
-  {{ with site.GetPage "/log/painting-progress" }}
-    <a class="mako-window mako-window--compact painted streak" href="{{ .RelPermalink }}" aria-label="{{ $label }}" data-streak data-latest="{{ $s.latest }}">{{ $body }}</a>
-  {{ else }}
-    <div class="mako-window mako-window--compact painted streak" aria-label="{{ $label }}" data-streak data-latest="{{ $s.latest }}">{{ $body }}</div>
-  {{ end }}
-  <script>
-    // Waits for the whole page: this window sits before <main>, so the
-    // post's stats aren't parsed yet when this tag runs.
-    document.addEventListener("DOMContentLoaded", () => {
-      const pad = (n) => String(n).padStart(2, "0");
-      const day = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-      const today = new Date();
-      const yesterday = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 1);
-      const alive = (latest) => latest === day(today) || latest === day(yesterday);
-      document.querySelectorAll("[data-streak]").forEach((box) => {
-        const out = box.querySelector("[data-streak-out]");
-        // Still alive if the latest check-in is today or yesterday.
-        if (out && !alive(box.dataset.latest)) out.textContent = "0000";
-      });
-    });
-  </script>
+{{ $label := printf "Painting streak: %d days" $s.streak }}
+{{ $body := printf `<span class="mako-stat-row"><span class="mako-label">Streak</span><span class="mako-num" data-streak-out>%04d</span></span><span class="painted-since">days painting</span>` $s.streak | safeHTML }}
+{{ with site.GetPage "/log/painting-progress" }}
+  <a class="mako-window mako-window--compact painted streak" href="{{ .RelPermalink }}" aria-label="{{ $label }}" data-streak data-latest="{{ $s.latest }}">{{ $body }}</a>
+{{ else }}
+  <div class="mako-window mako-window--compact painted streak" aria-label="{{ $label }}" data-streak data-latest="{{ $s.latest }}">{{ $body }}</div>
 {{ end }}
+<script>
+  // Waits for the whole page: this window sits before <main>, so the
+  // post's stats aren't parsed yet when this tag runs.
+  document.addEventListener("DOMContentLoaded", () => {
+    const pad = (n) => String(n).padStart(2, "0");
+    const day = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    const today = new Date();
+    const yesterday = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 1);
+    const alive = (latest) => latest === day(today) || latest === day(yesterday);
+    document.querySelectorAll("[data-streak]").forEach((box) => {
+      const out = box.querySelector("[data-streak-out]");
+      // Still alive if the latest check-in is today or yesterday.
+      if (out && !alive(box.dataset.latest)) out.textContent = "0000";
+    });
+  });
+</script>
