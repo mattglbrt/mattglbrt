@@ -4,6 +4,16 @@ Append-only. **Newest entry first.**
 
 ---
 
+## 2026-12-15 (Claude Code, later) — profile README headings renamed
+
+**What happened:** At Matt's request, renamed two `README.md` headings: "The doors out" →
+"My fun projects", "On the YouTube" → "My YouTube Channels". Committed `ace4dd6` and pushed on
+"commit and push" (the push also carried the earlier wrap commit `da2493d`). Site unaffected.
+
+**Handoff items addressed:** none (no HANDOFF.md).
+
+---
+
 ## 2026-12-15 (Claude Code) — GitHub profile README live; dev notes to docs/DEVELOPING.md
 
 **Context:** Opened on the orchestrator's 12-15 HANDOFF: this repo is `mattglbrt/mattglbrt`, the

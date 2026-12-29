@@ -12,8 +12,6 @@
 #   blurb — short description; a line break in the YAML shows as a line break
 #   orb   — materia color: magic (green), support (blue), command (yellow),
 #           independent (purple), summon (red)
-#
-# TODO(Matt): blurbs are drafts — rewrite as you like.
 
 sites:
   - name: The Hobbinomicon
