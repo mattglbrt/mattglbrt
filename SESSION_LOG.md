@@ -4,6 +4,36 @@ Append-only. **Newest entry first.**
 
 ---
 
+## 2026-12-29 (Claude Code) — Streak side window live; year-end prep for Jan 1
+
+**Context:** Opened on the orchestrator's 12-29 HANDOFF: Matt wants the site "done" for content
+posting starting Jan 1; ask whether he wants anything else on it first.
+
+**Decisions (Matt, 12-29):**
+- Drop the stale "blurbs are drafts" TODO in `data/projects.yaml`: yes.
+- Streak as a side window: yes, and "make it live now not on jan 1", so it shows 0000 before
+  the first check-in (not hidden). Wording "Streak" / "days painting" OK'd ("1 is good").
+- Visits counter: first said reset to 0, then "we dont have to reset the visits actually". Kept.
+- First painting check-in: on Jan 1 via `/daily paint` (post stays draft until then).
+
+**What happened:**
+- New `layouts/_partials/streak.html`: streak math as a returning partial (dict: streak, latest,
+  days), shared by the `progress-list` shortcode and the new `layouts/_partials/streak-window.html`
+  (between Painted Minis and Visits in `baseof.html`; links to the post once it's published; hidden
+  on ≤720px like the other stat windows). One script, run on DOMContentLoaded, re-checks every
+  `[data-streak]` box against today's date. Tested: builds with no check-ins (0000) and two test
+  days (0002 in window and post); visual check on a local `hugo server`. Test data reverted.
+- PR #5 squash-merged (`5174f2c`); live check on mattglbrt.com shows the window at 0000.
+- Local `main` had the unpushed 12-15 wrap commit (`2365627`); it rode in with PR #5, so the
+  rebase dropped it as already upstream. Nothing lost.
+
+**Handoff items addressed:** asked Matt about extras before Jan 1 (done: TODO, streak window,
+visits decision); first check-in scheduled for Jan 1; `soon: true` stays until AITD/KDM URLs
+arrive; STATUS item 4 (`/daily` → `docs/DEVELOPING.md`) left to the orchestrator as instructed.
+HANDOFF.md deleted.
+
+---
+
 ## 2026-12-15 (Claude Code, later) — profile README headings renamed
 
 **What happened:** At Matt's request, renamed two `README.md` headings: "The doors out" →
