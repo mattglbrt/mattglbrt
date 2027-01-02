@@ -11,4 +11,6 @@
 # Finished something? Add it to data/painted.yaml too; that's what the
 # Painted Minis count reads.
 
-[]
+- date: "2027-01-01"
+  text: |
+    I painted Old School Miniatures Dwarf Warrior for 30 minutes
